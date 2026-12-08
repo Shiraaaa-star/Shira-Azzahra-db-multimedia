@@ -1,0 +1,210 @@
+/* =====================================================
+   tema-kuning.css  -  Tema kuning untuk aplikasi CBIR
+   Simpan di: laravel-cbir/public/css/tema-kuning.css
+   Font disimpan di: laravel-cbir/public/fonts/
+   Cukup ubah warna dan font di bagian ":root" paling atas.
+   ===================================================== */
+
+/* ---------- Font khusus (hanya untuk penggunaan pribadi) ---------- */
+@font-face {
+  font-family: 'Spooky Pumpkins';
+  src: url('../fonts/SpookyPumpkins.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Milky Biscuit';
+  src: url('../fonts/MilkyBiscuit.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ====== UBAH WARNA DI SINI ====== */
+  --kuning:       #F9B800;  /* warna utama (navbar, tombol utama) */
+  --kuning-gelap: #D99A00;  /* warna saat tombol disorot (hover) */
+  --kuning-muda:  #FFF3C4;  /* header tabel, kotak kode, pesan sukses */
+  --krem:         #FFFBEA;  /* warna latar halaman */
+  --coklat:       #3B2A00;  /* warna teks utama dan judul */
+  --coklat-muda:  #7A5C00;  /* teks sekunder, tombol abu-abu */
+  --emas:         #B7791F;  /* tombol sukses (Cari Gambar Mirip) dan badge */
+  --oranye:       #F28C28;  /* tombol Edit */
+  --garis:        #F0DFA0;  /* warna garis tepi */
+  --radius:       12px;     /* kelengkungan sudut kartu dan tombol */
+
+  /* ====== UBAH FONT DI SINI ====== */
+  --font-judul: 'Spooky Pumpkins', 'Comic Sans MS', cursive;  /* judul, navbar, tombol, tabel */
+  --font-isi:   'Milky Biscuit', 'Comic Sans MS', cursive;    /* teks biasa */
+  --ukuran-isi: 1.1rem;                                       /* ukuran teks biasa */
+  /* ================================ */
+
+  --bs-body-font-family: var(--font-isi);
+  --bs-body-font-size: var(--ukuran-isi);
+  --bs-body-color: var(--coklat);
+}
+
+/* ---------- Latar halaman ---------- */
+.bg-light { background-color: var(--krem) !important; }
+.bg-primary { background-color: var(--kuning) !important; }
+.text-muted { color: var(--coklat-muda) !important; }
+a { color: var(--coklat-muda); }
+a:hover { color: var(--coklat); }
+
+/* ---------- Navbar ---------- */
+.navbar.navbar-dark {
+  --bs-navbar-color: rgba(59, 42, 0, .75);
+  --bs-navbar-hover-color: #000;
+  --bs-navbar-active-color: #000;
+  --bs-navbar-brand-color: var(--coklat);
+  --bs-navbar-brand-hover-color: #000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+}
+.navbar-brand { font-size: 1.6rem; }
+.navbar .nav-link { border-radius: 8px; padding: 6px 12px; }
+.navbar .nav-link:hover { background-color: rgba(255, 255, 255, .45); }
+
+/* ---------- Judul ---------- */
+h3, h4, h5, h6 { color: var(--coklat); }
+h3 {
+  border-left: 6px solid var(--kuning);
+  padding-left: .6rem;
+}
+
+/* ---------- Tombol ---------- */
+.btn { border-radius: 8px; }
+
+.btn-primary {
+  --bs-btn-color: var(--coklat);
+  --bs-btn-bg: var(--kuning);
+  --bs-btn-border-color: var(--kuning);
+  --bs-btn-hover-color: var(--coklat);
+  --bs-btn-hover-bg: var(--kuning-gelap);
+  --bs-btn-hover-border-color: var(--kuning-gelap);
+  --bs-btn-active-color: var(--coklat);
+  --bs-btn-active-bg: var(--kuning-gelap);
+  --bs-btn-active-border-color: var(--kuning-gelap);
+  --bs-btn-focus-shadow-rgb: 249, 184, 0;
+}
+.btn-success {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--emas);
+  --bs-btn-border-color: var(--emas);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #9A6518;
+  --bs-btn-hover-border-color: #9A6518;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #9A6518;
+  --bs-btn-active-border-color: #9A6518;
+  --bs-btn-focus-shadow-rgb: 183, 121, 31;
+}
+.btn-secondary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--coklat-muda);
+  --bs-btn-border-color: var(--coklat-muda);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--coklat);
+  --bs-btn-hover-border-color: var(--coklat);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--coklat);
+  --bs-btn-active-border-color: var(--coklat);
+}
+.btn-info {
+  --bs-btn-color: var(--coklat);
+  --bs-btn-bg: var(--kuning-muda);
+  --bs-btn-border-color: var(--garis);
+  --bs-btn-hover-color: var(--coklat);
+  --bs-btn-hover-bg: var(--kuning);
+  --bs-btn-hover-border-color: var(--kuning);
+  --bs-btn-active-color: var(--coklat);
+  --bs-btn-active-bg: var(--kuning);
+  --bs-btn-active-border-color: var(--kuning);
+}
+.btn-warning {
+  --bs-btn-color: var(--coklat);
+  --bs-btn-bg: var(--oranye);
+  --bs-btn-border-color: var(--oranye);
+  --bs-btn-hover-color: var(--coklat);
+  --bs-btn-hover-bg: #D9771B;
+  --bs-btn-hover-border-color: #D9771B;
+  --bs-btn-active-color: var(--coklat);
+  --bs-btn-active-bg: #D9771B;
+  --bs-btn-active-border-color: #D9771B;
+}
+
+/* ---------- Tabel ---------- */
+.table {
+  --bs-table-border-color: var(--garis);
+  --bs-table-striped-bg: #FFF8DB;
+}
+.table-primary {
+  --bs-table-color: var(--coklat);
+  --bs-table-bg: var(--kuning-muda);
+  --bs-table-border-color: var(--garis);
+  --bs-table-striped-bg: var(--kuning-muda);
+  --bs-table-active-bg: var(--kuning-muda);
+  --bs-table-hover-bg: var(--kuning-muda);
+}
+
+/* ---------- Kartu (form, detail, hasil pencarian) ---------- */
+.card {
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(217, 154, 0, .12);
+  overflow: hidden;
+}
+.card.h-100 { transition: transform .15s ease, box-shadow .15s ease; }
+.card.h-100:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(217, 154, 0, .28);
+}
+
+/* ---------- Badge (512 fitur, label kemiripan) ---------- */
+.badge.bg-success   { background-color: var(--emas) !important; color: #fff; }
+.badge.bg-secondary { background-color: var(--coklat-muda) !important; color: #fff; }
+.badge.bg-primary   { background-color: var(--kuning) !important; color: var(--coklat); }
+
+/* ---------- Form ---------- */
+.form-control:focus {
+  border-color: var(--kuning);
+  box-shadow: 0 0 0 .25rem rgba(249, 184, 0, .3);
+}
+
+
+/* ---------- Pesan (alert) ---------- */
+.alert-success {
+  --bs-alert-color: var(--coklat);
+  --bs-alert-bg: var(--kuning-muda);
+  --bs-alert-border-color: var(--garis);
+}
+
+/* ---------- Kode (10 fitur pertama) ---------- */
+code {
+  color: var(--coklat-muda);
+  background-color: var(--kuning-muda);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ---------- Gambar ---------- */
+.rounded, .img-fluid { border-radius: 10px !important; }
+
+/* ---------- Font ---------- */
+/* Font judul dipakai di bagian yang perlu tampil tebal dan jelas.
+   font-weight dibuat normal karena font ini sudah tebal (agar tidak ditebalkan dua kali). */
+h1, h2, h3, h4, h5, h6,
+.navbar-brand, .nav-link,
+.btn, .badge,
+th, .form-label,
+b, strong {
+  font-family: var(--font-judul);
+  font-weight: normal;
+  letter-spacing: .3px;
+}
+.btn, .badge { font-size: .95rem; }
+.navbar .nav-link { font-size: 1.1rem; }
+th { font-size: 1.05rem; }
+.form-control { font-size: var(--ukuran-isi); }
+/* Angka fitur tetap memakai font monospace agar mudah dibaca */
+code { font-family: SFMono-Regular, Menlo, Consolas, 'Courier New', monospace; font-size: .85rem; }
